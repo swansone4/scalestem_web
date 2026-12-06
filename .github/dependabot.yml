@@ -1,0 +1,7 @@
+version: 2
+updates:
+  # Keeps the SHA-pinned actions in workflows/pages.yml current (security audit S-26).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
