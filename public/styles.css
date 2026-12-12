@@ -636,3 +636,7 @@ a:hover .arrow-circle, button:hover .arrow-circle { transform: translate(3px, -2
 @media (min-width: 681px) and (max-width: 860px) {
   .nav a[href="#problem"] { display: none; }
 }
+
+/* Link from the closing call to action to the plans */
+.closing-plans { margin-top: 6px; color: var(--accent); font: 500 15px/1.3 var(--hand); }
+.closing-plans:hover { text-decoration: underline; text-underline-offset: 4px; }

@@ -38,7 +38,7 @@
       <aside class="faq-side">
         <p class="eyebrow hero-in" style="--d: 0s"><span>FAQ/</span> QUESTIONS</p>
         <h1 class="faq-title hero-in" style="--d: .1s">Questions, <em>answered.</em></h1>
-        <p class="faq-lede hero-in" style="--d: .2s">The short version of what ScaleSTEM is, what you walk away with, and what it costs.</p>
+        <p class="faq-lede hero-in" style="--d: .2s">The short version of what ScaleSTEM is, what you walk away with, and how enrollment works.</p>
         <div class="faq-ask hero-in" style="--d: .3s">
           <span class="mascot-spot mascot-faq"><button class="mascot" type="button" aria-label="Say hi to the ScaleSTEM robot" data-mascot data-lines="Pick a question. I’ll wait.|The one about cost is a good one.|Still stuck? The email is at the bottom."></button><span class="mascot-bubble" role="status" aria-live="polite"></span></span>
           <ol class="faq-jump" aria-label="Jump to a question" data-faq-jump></ol>
@@ -50,6 +50,7 @@
           <h2><button type="button" aria-expanded="false" aria-controls="faq-a1" id="faq-q1"><span class="faq-num">01</span><span class="faq-q">What is ScaleSTEM?</span><i class="faq-icon" aria-hidden="true"></i></button></h2>
           <div class="faq-answer" id="faq-a1" role="region" aria-labelledby="faq-q1"><div>
             <p>ScaleSTEM is a guidance platform for <mark>computational research projects</mark>. We help the next generation of STEM talent build the skills, and the proof of those skills, that high-signal internships, jobs and fellowships ask for.</p>
+            <p>Everything runs on one plan with four parts that unlock each other: your learning plan, video modules on research skills, the project itself, and career steps aimed at the roles you want.</p>
           </div></div>
         </article>
 
@@ -67,7 +68,7 @@
         <article class="faq-item" id="what-do-i-get" data-reveal>
           <h2><button type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3"><span class="faq-num">03</span><span class="faq-q">What do I get from ScaleSTEM?</span><i class="faq-icon" aria-hidden="true"></i></button></h2>
           <div class="faq-answer" id="faq-a3" role="region" aria-labelledby="faq-q3"><div>
-            <p>You build a computational research project in a STEM field that fits your goal. Over about <mark>3.5 months</mark>, roughly the length of a summer internship or fellowship, it turns into:</p>
+            <p>You build a computational research project in a STEM field that fits your goal. Over about <mark>four months</mark>, roughly the length of a summer internship or fellowship, it turns into:</p>
             <ul class="faq-gets">
               <li><span>{ }</span>A fully documented, evidenced GitHub repository</li>
               <li><span>PDF</span>A technical report on your methods and results</li>
@@ -80,7 +81,7 @@
                 <li style="--at: 0"><b>Start</b><small>Questionnaire</small></li>
                 <li style="--at: .3"><b>Learn &amp; build</b><small>Lessons + model</small></li>
                 <li style="--at: .66"><b>Publish</b><small>Repo, report, journal</small></li>
-                <li style="--at: 1"><b>~3.5 months</b><small>Proof you can show</small></li>
+                <li style="--at: 1"><b>~4 months</b><small>Proof you can show</small></li>
               </ol>
               <p class="faq-tl-lane"><span>Outreach to researchers and targeted roles</span></p>
             </div>
@@ -90,22 +91,87 @@
         <article class="faq-item" id="cost" data-reveal>
           <h2><button type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4"><span class="faq-num">04</span><span class="faq-q">Does it cost anything?</span><i class="faq-icon" aria-hidden="true"></i></button></h2>
           <div class="faq-answer" id="faq-a4" role="region" aria-labelledby="faq-q4"><div>
-            <p class="faq-big">No. <span>Not now.</span></p>
-            <p>You’re early. We’re inviting future STEM professionals to test the platform, give us feedback, and get real results.</p>
+            <p class="faq-big">Registering is free. <span>Enrolling is a one-time payment.</span></p>
+            <p>One payment covers four months of full access. There’s no subscription, and we share current pricing with you after you register.</p>
+            <ul class="faq-terms">
+              <li><b>4 months</b>Full access to your plan, the Advisor, the code runner and the Commons</li>
+              <li><b>14 days</b>Full refund if it isn’t right for you</li>
+              <li><b>1 pause</b>One free 30-day pause for exams or a busy stretch; the clock stops</li>
+              <li><b>Only if you ask</b>Need more time? Extend for a month or two. Nothing renews or charges automatically</li>
+            </ul>
+            <p>When your time ends, your work stays yours: your plan, notes, code and progress remain viewable and downloadable, and your GitHub repository is always yours.</p>
+          </div></div>
+        </article>
+
+        <article class="faq-item" id="plans" data-reveal>
+          <h2><button type="button" aria-expanded="false" aria-controls="faq-a7" id="faq-q7"><span class="faq-num">05</span><span class="faq-q">What’s included in each plan?</span><i class="faq-icon" aria-hidden="true"></i></button></h2>
+          <div class="faq-answer" id="faq-a7" role="region" aria-labelledby="faq-q7"><div>
+            <p>Every plan is the same project on the same platform. Plus and Mentor add more help from people.</p>
+            <div class="plans" data-plans>
+              <div class="plans-tabs" role="tablist" aria-label="Plans">
+                <button role="tab" id="plan-tab-core" aria-controls="plan-core" aria-selected="true">Core</button>
+                <button role="tab" id="plan-tab-plus" aria-controls="plan-plus" aria-selected="false" tabindex="-1">Plus</button>
+                <button role="tab" id="plan-tab-mentor" aria-controls="plan-mentor" aria-selected="false" tabindex="-1">Mentor</button>
+                <span class="plans-ink" aria-hidden="true" data-plans-ink></span>
+              </div>
+              <div class="plan is-on" role="tabpanel" id="plan-core" aria-labelledby="plan-tab-core">
+                <p class="plan-lede"><b>ScaleSTEM Core.</b> Your own research project, built step by step on the platform.</p>
+                <ul class="plan-list">
+                  <li>A 1-on-1 kickoff call to choose your research direction</li>
+                  <li>Research directions matched to your interests, with cited papers behind each one</li>
+                  <li>A personal learning plan built around your project, unlocked stage by stage</li>
+                  <li>Courses written for your project, with checkpoint questions for each unit</li>
+                  <li>Video modules on research skills: scoping a question, code and data, GitHub, documenting decisions, presenting results</li>
+                  <li>An in-browser code runner: write and run Python with no setup</li>
+                  <li>A reading library with a built-in paper reader</li>
+                  <li>A research notebook and journal for your work and decisions</li>
+                  <li>An AI Advisor that knows your project, for questions any time</li>
+                  <li>Career tools: target labs, programs and roles, with application and follow-up tracking</li>
+                  <li>A progress dashboard with milestones, weekly goals and reminders</li>
+                  <li>The Commons: a student community with profiles, posts, messages and Discord</li>
+                  <li>A public GitHub repository of your finished project for your portfolio</li>
+                  <li>4 months of full access, one free 30-day pause, and extensions if you need more time</li>
+                  <li>Full refund within 14 days</li>
+                </ul>
+              </div>
+              <div class="plan" role="tabpanel" id="plan-plus" aria-labelledby="plan-tab-plus" hidden>
+                <p class="plan-lede"><b>ScaleSTEM Plus.</b> Everything in Core, plus written feedback from the ScaleSTEM team at each key point.</p>
+                <ul class="plan-list">
+                  <li class="plan-all">Everything in Core</li>
+                  <li>Proposal review: written feedback on your research question, scope and plan before you build</li>
+                  <li>Midpoint review: written feedback on your code, methods and early results</li>
+                  <li>Final review: written feedback on your report and presentation slides before you share them</li>
+                  <li>Project redirection: if your interests change, the team reshapes the rest of your plan without losing your progress</li>
+                  <li>Priority email support</li>
+                </ul>
+              </div>
+              <div class="plan" role="tabpanel" id="plan-mentor" aria-labelledby="plan-tab-mentor" hidden>
+                <p class="plan-lede"><b>ScaleSTEM Mentor.</b> Everything in Plus, plus live 1-on-1 guidance from a vetted graduate-level mentor. <span class="plan-soon">Coming soon</span></p>
+                <ul class="plan-list">
+                  <li class="plan-all">Everything in Plus</li>
+                  <li>About four live 1-on-1 video sessions with a graduate-level mentor in your field</li>
+                  <li>Sessions at the key points: kickoff, methods, results and final presentation</li>
+                  <li>Recordings of every session to review later</li>
+                  <li>Help preparing outreach to professors, labs and programs</li>
+                  <li>Practice presenting and talking about your project</li>
+                </ul>
+              </div>
+            </div>
+            <p class="plans-note">ScaleSTEM helps you build real research experience. Admissions, hiring and publication decisions are made by others, so outcomes aren’t guaranteed.</p>
           </div></div>
         </article>
 
         <article class="faq-item" id="experience" data-reveal>
-          <h2><button type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5"><span class="faq-num">05</span><span class="faq-q">Do I need research experience to start?</span><i class="faq-icon" aria-hidden="true"></i></button></h2>
+          <h2><button type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5"><span class="faq-num">06</span><span class="faq-q">Do I need research experience to start?</span><i class="faq-icon" aria-hidden="true"></i></button></h2>
           <div class="faq-answer" id="faq-a5" role="region" aria-labelledby="faq-q5"><div>
-            <p>No. That’s the gap ScaleSTEM is built to close. The opening questionnaire asks about your goal, your background and your time, and the project and lessons are scoped to fit you. Each lesson unlocks when you pass the one before it.</p>
+            <p>No. That’s the gap ScaleSTEM is built to close. The opening questionnaire and a 1-on-1 kickoff call cover your goal, your background and your time, and the project and lessons are scoped to fit you. Each unit unlocks when you pass the one before it.</p>
           </div></div>
         </article>
 
         <article class="faq-item" id="how-to-join" data-reveal>
-          <h2><button type="button" aria-expanded="false" aria-controls="faq-a6" id="faq-q6"><span class="faq-num">06</span><span class="faq-q">How do I join?</span><i class="faq-icon" aria-hidden="true"></i></button></h2>
+          <h2><button type="button" aria-expanded="false" aria-controls="faq-a6" id="faq-q6"><span class="faq-num">07</span><span class="faq-q">How do I join?</span><i class="faq-icon" aria-hidden="true"></i></button></h2>
           <div class="faq-answer" id="faq-a6" role="region" aria-labelledby="faq-q6"><div>
-            <p>Register interest for a future cohort. It starts with one questionnaire. Want to see the platform first? Take the <a class="faq-link" href="../demo/">two-minute look inside</a>.</p>
+            <p>Register on the ScaleSTEM app. It starts with a few questions, then we’ll follow up with next steps and pricing. Want to see the platform first? Take the <a class="faq-link" href="../demo/">two-minute look inside</a>.</p>
             <a class="sketch-cta faq-cta" href="https://app.scalestem.com/register" target="_blank" rel="noopener noreferrer">Register interest <span aria-hidden="true">↗</span></a>
           </div></div>
         </article>

@@ -44,6 +44,44 @@ if (faq) {
   });
 }
 
+/* ---------- Plans (inside the FAQ) ---------- */
+const plans = document.querySelector('[data-plans]');
+if (plans) {
+  const tabs = [...plans.querySelectorAll('[role="tab"]')];
+  const ink = plans.querySelector('[data-plans-ink]');
+  const place = () => {
+    const on = tabs.find((t) => t.getAttribute('aria-selected') === 'true');
+    if (!on || !ink) return;
+    ink.style.width = `${on.offsetWidth}px`;
+    ink.style.transform = `translateX(${on.offsetLeft}px)`;
+  };
+  const pick = (tab, focus) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls'));
+      panel.hidden = !on;
+      panel.classList.toggle('is-on', on);
+    });
+    if (focus) tab.focus();
+    place();
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => pick(tab));
+    tab.addEventListener('keydown', (e) => {
+      const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!step) return;
+      e.preventDefault();
+      pick(tabs[(i + step + tabs.length) % tabs.length], true);
+    });
+  });
+  window.addEventListener('resize', place);
+  plans.closest('.faq-item')?.querySelector('h2 button')?.addEventListener('click', () => window.setTimeout(place, 50));
+  place();
+  if (document.fonts?.ready) document.fonts.ready.then(place);
+}
+
 /* ---------- Demo app ---------- */
 const app = document.querySelector('[data-app]');
 if (app) {
@@ -241,7 +279,7 @@ if (app) {
   /* Project: journey, milestone, panels */
   const stages = [
     ['Career direction', 'CP', 'Choose the role you’re aiming for and the capabilities it asks for.'],
-    ['Project scope', 'P', 'Turn that goal into a research question you can answer in about 3.5 months.'],
+    ['Project scope', 'P', 'Turn that goal into a research question you can answer in about four months.'],
     ['Foundations', 'L', 'Lessons on the physics and math the project depends on.'],
     ['Methods', 'LP', 'Pick the numerical method and justify it.'],
     ['Tooling', 'P', 'Repository, environment and a first test case that runs.'],

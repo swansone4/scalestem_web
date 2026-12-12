@@ -463,3 +463,42 @@ html:not(.js) .faq-answer > div { opacity: 1; transform: none; padding-bottom: 2
 @media (prefers-reduced-motion: reduce) {
   .subpage main::before, .amr-flow { animation: none; }
 }
+
+/* Enrollment terms and plans (FAQ) */
+.faq-answer .faq-big { font-size: clamp(30px, 3.3vw, 42px); line-height: 1.08; }
+.faq-answer .faq-big span { display: block; }
+.faq-terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 4px 0 16px; padding: 0; list-style: none; }
+.faq-terms li { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: #3f3d37; font-size: 14px; line-height: 1.45; transition: transform .35s var(--ease), border-color .3s ease; }
+.faq-terms li:hover { transform: translateY(-2px); border-color: rgba(52, 123, 77, .5); }
+.faq-terms b { color: var(--green); font: 500 17px/1.2 var(--hand); }
+.faq-item.is-open .faq-terms li { animation: sc-in .55s backwards var(--ease); }
+.faq-item.is-open .faq-terms li:nth-child(2) { animation-delay: .08s; }
+.faq-item.is-open .faq-terms li:nth-child(3) { animation-delay: .16s; }
+.faq-item.is-open .faq-terms li:nth-child(4) { animation-delay: .24s; }
+.plans { margin: 6px 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.plans-tabs { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
+.plans-tabs button { padding: 13px 8px 12px; border: 0; background: none; color: var(--muted); cursor: pointer; font: 400 20px/1.1 var(--serif); letter-spacing: -.01em; transition: color .25s ease; }
+.plans-tabs button:hover, .plans-tabs button[aria-selected="true"] { color: var(--ink); }
+.plans-tabs button:focus-visible { outline: 2px dashed var(--accent); outline-offset: -5px; }
+.plans-ink { position: absolute; bottom: -1px; left: 0; height: 2px; background: var(--accent); border-radius: 2px; transition: transform .5s var(--ease), width .5s var(--ease); }
+.plan { padding: 16px 18px 18px; }
+.plan.is-on { animation: sc-in .5s var(--ease); }
+.faq-answer .plan-lede { margin-bottom: 10px; font-size: 15px; }
+.plan-lede b { color: var(--ink); }
+.plan-soon { display: inline-block; margin-left: 4px; padding: 1px 9px; border: 1px dashed var(--red); border-radius: 999px; color: var(--red); font: 500 12px/1.5 var(--hand); }
+.plan-list { margin: 0; padding: 0; list-style: none; columns: 2 260px; column-gap: 22px; }
+.plan-list li { position: relative; break-inside: avoid; padding: 5px 0 5px 22px; color: #3f3d37; font-size: 14px; line-height: 1.45; }
+.plan-list li::before { position: absolute; top: 5px; left: 0; color: var(--green); content: '✓'; }
+.plan-list .plan-all { color: var(--accent); font-weight: 600; }
+.plan-list .plan-all::before { color: var(--accent); content: '+'; font-weight: 700; }
+.plan.is-on .plan-list li { animation: slide-in .45s backwards var(--ease); }
+.plan.is-on .plan-list li:nth-child(n + 2) { animation-delay: .04s; }
+.plan.is-on .plan-list li:nth-child(n + 4) { animation-delay: .08s; }
+.plan.is-on .plan-list li:nth-child(n + 7) { animation-delay: .12s; }
+.plan.is-on .plan-list li:nth-child(n + 11) { animation-delay: .16s; }
+.faq-answer .plans-note { color: var(--muted); font-size: 13px; }
+@media (max-width: 680px) {
+  .faq-terms { grid-template-columns: 1fr; }
+  .plans-tabs button { font-size: 17px; }
+  .plan { padding: 14px; }
+}
