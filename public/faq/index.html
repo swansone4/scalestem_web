@@ -15,10 +15,10 @@
   <link rel="icon" href="../assets/cohort-mark.svg" type="image/svg+xml">
   <title>ScaleSTEM | Frequently asked questions</title>
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="../styles.css?v=20261211">
-  <link rel="stylesheet" href="../pages.css?v=20261211">
-  <script defer src="../app.js?v=20261211"></script>
-  <script defer src="../pages.js?v=20261211"></script>
+  <link rel="stylesheet" href="../styles.css?v=20261211b">
+  <link rel="stylesheet" href="../pages.css?v=20261211b">
+  <script defer src="../app.js?v=20261211b"></script>
+  <script defer src="../pages.js?v=20261211b"></script>
 </head>
 <body class="subpage">
   <header class="site-header" id="top" data-header>
@@ -93,12 +93,51 @@
           <div class="faq-answer" id="faq-a4" role="region" aria-labelledby="faq-q4"><div>
             <p class="faq-big">Registering is free. <span>Enrolling is a one-time payment.</span></p>
             <p>One payment covers four months of full access. There’s no subscription, and we share current pricing with you after you register.</p>
-            <ul class="faq-terms">
-              <li><b>4 months</b>Full access to your plan, the Advisor, the code runner and the Commons</li>
-              <li><b>14 days</b>Full refund if it isn’t right for you</li>
-              <li><b>1 pause</b>One free 30-day pause for exams or a busy stretch; the clock stops</li>
-              <li><b>Only if you ask</b>Need more time? Extend for a month or two. Nothing renews or charges automatically</li>
-            </ul>
+            <div class="terms" data-terms>
+              <article class="term" data-term="access">
+                <div class="term-vis" aria-hidden="true">
+                  <div class="tv-track tv-months" data-months>
+                    <span class="tv-fill" data-months-fill></span>
+                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                  </div>
+                  <div class="tv-scale tv-scale-4"><span>M1</span><span>M2</span><span>M3</span><span>M4</span></div>
+                </div>
+                <p class="term-head"><b>4 months</b><output data-months-out>16 stages</output></p>
+                <p class="term-text">Full access to your plan, the Advisor, the code runner and the Commons.</p>
+                <label class="term-ctl"><span class="sr-only">Scrub through the four months</span><input type="range" min="0" max="16" value="16" data-months-input></label>
+              </article>
+
+              <article class="term" data-term="refund">
+                <div class="term-vis" aria-hidden="true">
+                  <div class="tv-days" data-days></div>
+                </div>
+                <p class="term-head"><b>14 days</b><output data-days-out>Tap a day</output></p>
+                <p class="term-text">A full refund if it isn’t right for you.</p>
+              </article>
+
+              <article class="term" data-term="pause">
+                <div class="term-vis" aria-hidden="true">
+                  <div class="tv-track tv-pause" data-pause-track>
+                    <span class="tv-seg tv-a"></span><span class="tv-gap"><em>30 days</em></span><span class="tv-seg tv-b"></span>
+                    <span class="tv-dot"></span>
+                  </div>
+                  <div class="tv-scale"><span>Start</span><span data-pause-end>End</span></div>
+                </div>
+                <p class="term-head"><b>1 pause</b><button type="button" class="term-btn" aria-pressed="false" data-pause-btn><span class="tb-icon"></span><span data-pause-label>Try a pause</span></button></p>
+                <p class="term-text">One free 30-day pause for exams or a busy stretch. The clock stops.</p>
+              </article>
+
+              <article class="term" data-term="extend">
+                <div class="term-vis" aria-hidden="true">
+                  <div class="tv-track tv-extend" data-extend-track>
+                    <span class="tv-seg tv-base"></span><span class="tv-ext" data-ext="1"></span><span class="tv-ext" data-ext="2"></span>
+                  </div>
+                  <div class="tv-scale"><span>Your 4 months</span><span class="tv-auto">Auto-renew <i>off</i></span></div>
+                </div>
+                <p class="term-head"><b>Only if you ask</b><span class="term-pills"><button type="button" class="term-btn" aria-pressed="false" data-extend-btn="1">+1 mo</button><button type="button" class="term-btn" aria-pressed="false" data-extend-btn="2">+2 mo</button></span></p>
+                <p class="term-text" data-extend-text>Need more time? Extend for a month or two. Nothing renews or charges automatically.</p>
+              </article>
+            </div>
             <p>When your time ends, your work stays yours: your plan, notes, code and progress remain viewable and downloadable, and your GitHub repository is always yours.</p>
           </div></div>
         </article>

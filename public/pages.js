@@ -44,6 +44,90 @@ if (faq) {
   });
 }
 
+/* ---------- Enrollment terms (inside the FAQ) ---------- */
+const terms = document.querySelector('[data-terms]');
+if (terms) {
+  // 1. Four months, sixteen stages: drag or hover to see where you would be.
+  const access = terms.querySelector('[data-term="access"]');
+  const monthsInput = access.querySelector('[data-months-input]');
+  const monthsOut = access.querySelector('[data-months-out]');
+  const showStage = (stage) => {
+    access.style.setProperty('--m', (stage / 16).toFixed(4));
+    const month = Math.min(4, Math.max(1, Math.ceil(stage / 4)));
+    monthsOut.textContent = stage >= 16 ? 'All 16 stages · drag' : stage === 0 ? 'Day one' : `Month ${month} · stage ${stage}`;
+  };
+  monthsInput.addEventListener('input', () => showStage(Number(monthsInput.value)));
+  const fillMonths = () => {
+    if (calm) { showStage(16); return; }
+    access.classList.add('is-filling');
+    const t0 = performance.now();
+    const tick = (now) => {
+      const p = Math.min((now - t0) / 1600, 1);
+      const stage = Math.round(16 * (1 - Math.pow(1 - p, 3)));
+      monthsInput.value = stage;
+      showStage(stage);
+      if (p < 1) requestAnimationFrame(tick); else access.classList.remove('is-filling');
+    };
+    requestAnimationFrame(tick);
+  };
+
+  // 2. Fourteen days: tap a day.
+  const days = terms.querySelector('[data-days]');
+  const daysOut = terms.querySelector('[data-days-out]');
+  days.parentElement.removeAttribute('aria-hidden');
+  const dayButtons = Array.from({ length: 14 }, (_, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = i + 1;
+    b.style.setProperty('--d', i);
+    b.setAttribute('aria-label', `Day ${i + 1}: full refund available`);
+    b.addEventListener('click', () => {
+      dayButtons.forEach((x, j) => x.classList.toggle('is-lit', j <= i));
+      daysOut.textContent = i === 13 ? 'Day 14 · last day, still full' : `Day ${i + 1} · full refund`;
+    });
+    days.append(b);
+    return b;
+  });
+
+  // 3. One pause: the clock stops and the end date moves.
+  const pause = terms.querySelector('[data-term="pause"]');
+  const pauseBtn = pause.querySelector('[data-pause-btn]');
+  const pauseLabel = pause.querySelector('[data-pause-label]');
+  const pauseEnd = pause.querySelector('[data-pause-end]');
+  pauseBtn.addEventListener('click', () => {
+    const on = !pause.classList.contains('is-paused');
+    pause.classList.toggle('is-paused', on);
+    pauseBtn.setAttribute('aria-pressed', String(on));
+    pauseLabel.textContent = on ? 'Resume' : 'Try a pause';
+    pauseEnd.textContent = on ? 'End moves 30 days' : 'End';
+  });
+
+  // 4. Extensions: only the time you choose to add.
+  const extend = terms.querySelector('[data-term="extend"]');
+  const extText = extend.querySelector('[data-extend-text]');
+  const extDefault = extText.textContent;
+  const extBtns = [...extend.querySelectorAll('[data-extend-btn]')];
+  extBtns.forEach((btn) => btn.addEventListener('click', () => {
+    const n = Number(btn.dataset.extendBtn);
+    const on = btn.getAttribute('aria-pressed') !== 'true';
+    extBtns.forEach((b) => b.setAttribute('aria-pressed', String(on && b === btn)));
+    extend.querySelectorAll('[data-ext]').forEach((seg) => seg.classList.toggle('is-on', on && Number(seg.dataset.ext) <= n));
+    extText.textContent = on ? `${n === 1 ? 'One more month' : 'Two more months'} added, only because you chose it. Nothing renews on its own.` : extDefault;
+  }));
+
+  // Play the opening motion each time the answer opens.
+  const item = terms.closest('.faq-item');
+  const play = () => {
+    fillMonths();
+    days.classList.remove('is-wave'); void days.offsetWidth; days.classList.add('is-wave');
+    window.setTimeout(() => dayButtons[13].click(), calm ? 0 : 900);
+  };
+  showStage(16);
+  item?.querySelector('h2 button')?.addEventListener('click', () => { if (item.classList.contains('is-open')) play(); });
+  if (item?.classList.contains('is-open')) play();
+  else if (window.location.hash === `#${item?.id}`) window.setTimeout(play, 300);
+}
+
 /* ---------- Plans (inside the FAQ) ---------- */
 const plans = document.querySelector('[data-plans]');
 if (plans) {
