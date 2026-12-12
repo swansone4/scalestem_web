@@ -56,18 +56,6 @@ if (cards) {
     });
   });
   onView(cards, () => cards.classList.add('is-in'), '0px 0px -15% 0px');
-  // On phones the cards swipe sideways; the dots show which plan is in view.
-  const dots = [...document.querySelectorAll('[data-pc-dots] i')];
-  const list = [...cards.children];
-  const mark = () => {
-    const mid = cards.scrollLeft + cards.clientWidth / 2;
-    let best = 0;
-    list.forEach((c, i) => { if (Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid) < Math.abs(list[best].offsetLeft + list[best].offsetWidth / 2 - mid)) best = i; });
-    dots.forEach((d, i) => d.classList.toggle('is-on', i === best));
-  };
-  cards.addEventListener('scroll', mark, { passive: true });
-  window.addEventListener('resize', mark);
-  mark();
 }
 const compare = document.querySelector('[data-compare]');
 if (compare) {

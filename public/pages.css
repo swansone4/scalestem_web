@@ -497,7 +497,6 @@ html:not(.js) .faq-answer > div { opacity: 1; transform: none; padding-bottom: 2
 .price-card.is-featured { border: 1.5px solid var(--accent); box-shadow: 0 26px 56px -34px rgba(47, 75, 124, .65); }
 .price-card.is-featured::after { position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, var(--accent), var(--green)); content: ''; }
 .pc-badge { position: absolute; top: 20px; right: 20px; margin: 0; padding: 3px 11px; border-radius: 999px; background: var(--accent); color: #fff; font: 600 11px/1.5 var(--sans); letter-spacing: .04em; text-transform: uppercase; }
-.pc-badge-soon { border: 1px dashed var(--red); background: transparent; color: var(--red); }
 .pc-name { margin: 0 0 6px; font: 400 30px/1.1 var(--serif); letter-spacing: -.01em; }
 .pc-for { min-height: 2.9em; margin: 0 0 18px; color: var(--muted); font-size: 15px; line-height: 1.45; }
 .pc-term { display: flex; align-items: baseline; gap: 8px; margin: 0 0 18px; padding-bottom: 18px; border-bottom: 1px dashed var(--line); }
@@ -521,7 +520,6 @@ html:not(.js) .faq-answer > div { opacity: 1; transform: none; padding-bottom: 2
 .price-cards.is-in .pc-list li:nth-child(3) svg { animation-delay: .2s; }
 .price-cards.is-in .pc-list li:nth-child(4) svg { animation-delay: .3s; }
 @keyframes tick-draw { from { stroke-dashoffset: 22; } }
-.price-card.is-soon .pc-term, .price-card.is-soon .pc-list { opacity: .82; }
 .pricing-foot { display: grid; justify-items: center; gap: 12px; margin-top: clamp(26px, 3vw, 36px); }
 .assure-row { grid-template-columns: repeat(4, auto); justify-content: center; column-gap: clamp(18px, 3vw, 36px); }
 .pricing-price { margin: 0; color: var(--muted); font-size: 14px; }
@@ -566,15 +564,3 @@ html:not(.js) .faq-answer > div { opacity: 1; transform: none; padding-bottom: 2
 .pc-term b { color: var(--accent); font-size: 34px; }
 .pc-term span { max-width: 190px; line-height: 1.35; }
 .pricing-price { text-align: center; }
-.pc-dots { display: none; }
-@media (max-width: 680px) {
-  /* Swipe between plans on phones */
-  .price-cards { display: flex; max-width: none; margin: 0 calc(var(--gutter, 20px) * -1); padding: 8px var(--gutter, 20px) 18px; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter, 20px); scrollbar-width: none; overscroll-behavior-x: contain; }
-  .price-cards::-webkit-scrollbar { display: none; }
-  .price-card { flex: 0 0 86%; scroll-snap-align: start; }
-  .pc-for { min-height: 2.9em; }
-  .price-card:hover { transform: none; }
-  .pc-dots { display: flex; justify-content: center; gap: 8px; margin-top: 2px; }
-  .pc-dots i { width: 7px; height: 7px; border-radius: 999px; background: rgba(26, 26, 24, .2); transition: width .35s var(--ease), background-color .3s ease; }
-  .pc-dots i.is-on { width: 22px; background: var(--accent); }
-}
