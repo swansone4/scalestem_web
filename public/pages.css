@@ -467,16 +467,6 @@ html:not(.js) .faq-answer > div { opacity: 1; transform: none; padding-bottom: 2
 /* Cost answer: big promise plus the four assurances */
 .faq-answer .faq-big { font-size: clamp(30px, 3.3vw, 42px); line-height: 1.08; }
 .faq-answer .faq-big span { display: block; }
-.assure { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.assure li { display: flex; align-items: center; gap: 10px; color: #3f3d37; font-size: 14px; line-height: 1.35; }
-.assure svg { flex: none; width: 30px; height: 30px; padding: 6px; border-radius: 50%; background: rgba(52, 123, 77, .1); fill: none; stroke: var(--green); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .45s var(--ease), background-color .3s ease; }
-.assure li:hover svg { transform: rotate(-12deg) scale(1.08); background: rgba(52, 123, 77, .18); }
-.assure b { color: var(--ink); }
-.assure-faq { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 4px 0 18px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
-.faq-item.is-open .assure-faq li { animation: sc-in .5s backwards var(--ease); }
-.faq-item.is-open .assure-faq li:nth-child(2) { animation-delay: .07s; }
-.faq-item.is-open .assure-faq li:nth-child(3) { animation-delay: .14s; }
-.faq-item.is-open .assure-faq li:nth-child(4) { animation-delay: .21s; }
 .faq-plans-link { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font: 500 16px/1.3 var(--hand); text-decoration: none; }
 .faq-plans-link span { transition: transform .35s var(--ease); }
 .faq-plans-link:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -521,7 +511,6 @@ html:not(.js) .faq-answer > div { opacity: 1; transform: none; padding-bottom: 2
 .price-cards.is-in .pc-list li:nth-child(4) svg { animation-delay: .3s; }
 @keyframes tick-draw { from { stroke-dashoffset: 22; } }
 .pricing-foot { display: grid; justify-items: center; gap: 12px; margin-top: clamp(26px, 3vw, 36px); }
-.assure-row { grid-template-columns: repeat(4, auto); justify-content: center; column-gap: clamp(18px, 3vw, 36px); }
 .pricing-price { margin: 0; color: var(--muted); font-size: 14px; }
 
 /* Comparison table */
@@ -548,10 +537,8 @@ html:not(.js) .faq-answer > div { opacity: 1; transform: none; padding-bottom: 2
 @media (max-width: 980px) {
   .price-cards { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
   .pc-for { min-height: 0; }
-  .assure-row { grid-template-columns: repeat(2, auto); row-gap: 12px; }
 }
 @media (max-width: 680px) {
-  .assure-faq, .assure-row { grid-template-columns: 1fr; justify-content: start; }
   .price-card { padding: 22px 18px 20px; }
   .compare thead th { font-size: 16px; padding: 12px 6px; }
   .compare tbody th { padding: 10px 10px 10px 12px; font-size: 13px; }
