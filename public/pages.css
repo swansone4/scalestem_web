@@ -604,3 +604,8 @@ html:not(.js) .faq-answer > div { opacity: 1; transform: none; padding-bottom: 2
   .pl-bar i::after, .pc-detail, .pc-detail > p { transition: none; }
   .price-card.is-featured::after { animation: none; }
 }
+
+/* Pricing disclaimer under the plan cards */
+.pricing-price { display: inline-flex; align-items: center; gap: 10px; max-width: 560px; padding: 10px 16px; border: 1px solid rgba(47, 75, 124, .22); border-radius: 12px; background: rgba(47, 75, 124, .05); color: #3f3d37; font-size: 14px; line-height: 1.45; text-align: left; }
+.pricing-price b { color: var(--ink); }
+.pricing-price svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
