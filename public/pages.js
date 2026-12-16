@@ -55,7 +55,32 @@ if (cards) {
       card.style.setProperty('--my', `${e.clientY - r.top}px`);
     });
   });
-  onView(cards, () => cards.classList.add('is-in'), '0px 0px -15% 0px');
+  // Each feature opens to a one-line explanation.
+  cards.querySelectorAll('.pc-feat').forEach((button) => {
+    const detail = document.getElementById(button.getAttribute('aria-controls'));
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+      detail.classList.toggle('is-open', open);
+    });
+  });
+  // The headline figure counts up once the cards come into view.
+  const countUp = (el) => {
+    const target = Number(el.dataset.count);
+    if (calm || !target) return;
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / 900);
+      el.textContent = String(Math.round(target * (1 - (1 - t) ** 3)));
+      if (t < 1) requestAnimationFrame(step);
+    };
+    el.textContent = '0';
+    requestAnimationFrame(step);
+  };
+  onView(cards, () => {
+    cards.classList.add('is-in');
+    cards.querySelectorAll('[data-count]').forEach(countUp);
+  }, '0px 0px -15% 0px');
 }
 const compare = document.querySelector('[data-compare]');
 if (compare) {
