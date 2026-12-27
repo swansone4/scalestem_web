@@ -45,54 +45,58 @@ if (faq) {
 }
 
 /* ---------- Plans (FAQ page) ---------- */
-const cards = document.querySelector('[data-price-cards]');
-if (cards) {
-  // A soft light follows the pointer across whichever card it is over.
-  cards.querySelectorAll('.price-card').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      card.style.setProperty('--my', `${e.clientY - r.top}px`);
-    });
-  });
-  // Each feature opens to a one-line explanation.
-  cards.querySelectorAll('.pc-feat').forEach((button) => {
-    const detail = document.getElementById(button.getAttribute('aria-controls'));
-    button.addEventListener('click', () => {
-      const open = button.getAttribute('aria-expanded') !== 'true';
-      button.setAttribute('aria-expanded', String(open));
-      detail.classList.toggle('is-open', open);
-    });
-  });
-  // The headline figure counts up once the cards come into view.
-  const countUp = (el) => {
-    const target = Number(el.dataset.count);
-    if (calm || !target) return;
-    const start = performance.now();
-    const step = (now) => {
-      const t = Math.min(1, (now - start) / 900);
-      el.textContent = String(Math.round(target * (1 - (1 - t) ** 3)));
-      if (t < 1) requestAnimationFrame(step);
-    };
-    el.textContent = '0';
-    requestAnimationFrame(step);
+// One sheet for all three plans: everything above the line is included. Pick a plan by name, or drag the line.
+const tiers = document.querySelector('[data-tiers]');
+if (tiers) {
+  const sheet = tiers.querySelector('.tier-sheet');
+  const groups = [...tiers.querySelectorAll('[data-group]')];
+  const radios = [...tiers.querySelectorAll('input[name="tier"]')];
+  const names = radios.map((r) => r.nextElementSibling.textContent);
+  const handle = tiers.querySelector('[data-tier-handle]');
+  let tier = -1;
+  let stops = [];
+  const place = (y) => sheet.style.setProperty('--y', `${y}px`);
+  const show = (next) => {
+    if (next === tier) return;
+    tier = next;
+    tiers.dataset.tier = String(tier);
+    radios[tier].checked = true;
+    groups.forEach((g, i) => g.classList.toggle('is-in', i <= tier));
+    tiers.querySelector('[data-tier-label]').textContent = names[tier];
+    tiers.querySelector('[data-tier-name]').textContent = names[tier];
   };
-  onView(cards, () => {
-    cards.classList.add('is-in');
-    cards.querySelectorAll('[data-count]').forEach(countUp);
-  }, '0px 0px -15% 0px');
-}
-const compare = document.querySelector('[data-compare]');
-if (compare) {
-  const toggle = compare.querySelector('.compare-toggle');
-  const body = compare.querySelector('.compare-body');
-  toggle.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') !== 'true';
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.firstChild.textContent = open ? 'Hide the comparison ' : 'Compare every feature ';
-    body.hidden = !open;
-    compare.classList.toggle('is-open', open);
+  const measure = () => {
+    stops = groups.map((g) => g.offsetTop + g.offsetHeight);
+    place(stops[tier]);
+  };
+  radios.forEach((r, i) => r.addEventListener('change', () => { show(i); place(stops[i]); }));
+  // A group below the line can be tapped to include it.
+  groups.forEach((g, i) => g.addEventListener('click', () => { if (i > tier) { show(i); place(stops[i]); } }));
+
+  handle.addEventListener('pointerdown', (e) => {
+    if (e.button) return;
+    e.preventDefault();
+    handle.setPointerCapture(e.pointerId);
+    tiers.classList.add('is-dragging');
+    const grab = e.clientY - sheet.getBoundingClientRect().top - stops[tier];
+    const move = (ev) => {
+      const y = Math.min(Math.max(ev.clientY - sheet.getBoundingClientRect().top - grab, stops[0]), stops[stops.length - 1]);
+      place(y);
+      show(stops.reduce((best, s, i) => (Math.abs(s - y) < Math.abs(stops[best] - y) ? i : best), 0));
+    };
+    const done = () => {
+      handle.removeEventListener('pointermove', move);
+      tiers.classList.remove('is-dragging');
+      place(stops[tier]);
+    };
+    handle.addEventListener('pointermove', move);
+    handle.addEventListener('lostpointercapture', done, { once: true });
   });
+
+  show(Math.max(0, radios.findIndex((r) => r.checked)));
+  measure();
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(sheet); else window.addEventListener('resize', measure);
+  onView(sheet, () => tiers.classList.add('is-seen'), '0px 0px -30% 0px');
 }
 
 /* ---------- Demo app ---------- */

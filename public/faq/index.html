@@ -16,9 +16,12 @@
   <title>ScaleSTEM | Frequently asked questions</title>
   <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="../styles.css?v=20261216a">
-  <link rel="stylesheet" href="../pages.css?v=20261216a">
+  <link rel="stylesheet" href="../pages.css?v=20261226a">
+  <link rel="stylesheet" href="../anatomy.css?v=20261226e">
   <script defer src="../app.js?v=20261216a"></script>
-  <script defer src="../pages.js?v=20261216a"></script>
+  <script defer src="../pages.js?v=20261226a"></script>
+  <script defer src="../anatomy-data.js?v=20261226e"></script>
+  <script defer src="../anatomy.js?v=20261226e"></script>
 </head>
 <body class="subpage">
   <header class="site-header" id="top" data-header>
@@ -62,6 +65,7 @@
               <div class="faq-compare-col"><b>Typical platform</b><span>Same project for everyone</span><span>Generic course list</span><span>You figure out the career part</span></div>
               <div class="faq-compare-col is-us"><b>ScaleSTEM</b><span>Project built from your goal</span><span>Lessons your project needs</span><span>Outreach and roles aimed at your goal</span></div>
             </div>
+            <p class="faq-more-lesson"><a class="faq-link" href="#lesson-anatomy">See what every lesson goes through before you get it ↓</a></p>
           </div></div>
         </article>
 
@@ -116,95 +120,66 @@
       </div>
     </div>
   
+    <section class="lsn" id="lesson-anatomy" data-anatomy aria-labelledby="lsn-title">
+      <header class="lsn-head page-width" data-reveal>
+        <p class="lsn-kicker">Anatomy of a ScaleSTEM lesson</p>
+        <h2 id="lsn-title">Written for you. <em>Then checked.</em></h2>
+        <p>Scroll to follow one lesson from a blank page to a finished one.</p>
+      </header>
+      <div data-anatomy-mount><p class="lsn-foot page-width">Each lesson is built from the student’s project and from pages the builder opened. A separate AI reviewer recalculates the worked examples, the code is run, and mistakes are corrected before the course is published.</p></div>
+    </section>
+
     <section class="pricing page-width" id="plans" aria-labelledby="plans-title">
       <header class="pricing-head" data-reveal>
         <p class="pricing-kicker">Plans</p>
         <h2 id="plans-title">Same project. <span>Pick your level of help.</span></h2>
-        <p>Every plan ends in work you can show. Plus and Mentor add people who guide it with you. Tap any item for the details.</p>
+        <p>Each plan adds to the one before. Pick one, or drag the line.</p>
       </header>
 
-      <div class="price-cards" data-price-cards>
-        <article class="price-card" data-reveal>
-          <p class="pc-name">Core</p>
-          <p class="pc-for">For self-driven students ready to build</p>
-          <div class="pc-level" aria-label="Support: Self-guided">
-            <p class="pl-head">Support level</p>
-            <ol class="pl-bar"><li class="is-on" style="--s: 0"><i></i><span>Self-guided</span></li><li class="" style="--s: 1"><i></i><span>Team feedback</span></li><li class="" style="--s: 2"><i></i><span>Live mentor</span></li></ol>
-          </div>
-          <p class="pc-term"><b data-count="4">4</b><span>pieces of proof you walk away with</span></p>
-          <a class="pc-cta" href="https://app.scalestem.com/register" target="_blank" rel="noopener noreferrer">Register <span aria-hidden="true">↗</span></a>
-          <p class="pc-label">What’s included</p>
-          <ul class="pc-list">
-            <li><button type="button" class="pc-feat" aria-expanded="false" aria-controls="pc-core-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span>A personally tailored research project, designed around the fellowships, internships and jobs you want</span><i class="pc-more" aria-hidden="true"></i></button><div class="pc-detail" id="pc-core-1"><p>Scoped from your career goals at the start, and built to finish in as little as 3.5 months.</p></div></li>
-            <li><button type="button" class="pc-feat" aria-expanded="false" aria-controls="pc-core-2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span>A public GitHub repository, properly documented and not vibe-coded</span><i class="pc-more" aria-hidden="true"></i></button><div class="pc-detail" id="pc-core-2"><p>Code you wrote and can explain, with a README, your results and the reasoning behind each decision.</p></div></li>
-            <li><button type="button" class="pc-feat" aria-expanded="false" aria-controls="pc-core-3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span>A technical write-up for hiring managers, admissions committees and professors</span><i class="pc-more" aria-hidden="true"></i></button><div class="pc-detail" id="pc-core-3"><p>A clear account of your question, methods and results, written for the people who evaluate research.</p></div></li>
-            <li><button type="button" class="pc-feat" aria-expanded="false" aria-controls="pc-core-4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span>A résumé line written for the exact role you want</span><i class="pc-more" aria-hidden="true"></i></button><div class="pc-detail" id="pc-core-4"><p>Matched to the specific fellowship, internship or job you’re aiming for, not a generic summary.</p></div></li>
-          </ul>
-        </article>
-
-        <article class="price-card is-featured" data-reveal>
-          <p class="pc-badge">Recommended</p>
-          <p class="pc-name">Plus</p>
-          <p class="pc-for">For students who want expert eyes on their work</p>
-          <div class="pc-level" aria-label="Support: Self-guided, Team feedback">
-            <p class="pl-head">Support level</p>
-            <ol class="pl-bar"><li class="is-on" style="--s: 0"><i></i><span>Self-guided</span></li><li class="is-on" style="--s: 1"><i></i><span>Team feedback</span></li><li class="" style="--s: 2"><i></i><span>Live mentor</span></li></ol>
-          </div>
-          <p class="pc-term"><b data-count="3">3</b><span>feedback calls with the ScaleSTEM team</span></p>
-          <a class="pc-cta" href="https://app.scalestem.com/register" target="_blank" rel="noopener noreferrer">Register <span aria-hidden="true">↗</span></a>
-          <p class="pc-label">Everything in Core, plus</p>
-          <ul class="pc-list">
-            <li><button type="button" class="pc-feat" aria-expanded="false" aria-controls="pc-plus-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span>3 feedback calls at key points in your project</span><i class="pc-more" aria-hidden="true"></i></button><div class="pc-detail" id="pc-plus-1"><p>At the proposal, midpoint and final stages, so problems get caught while they’re still easy to fix.</p></div></li>
-            <li><button type="button" class="pc-feat" aria-expanded="false" aria-controls="pc-plus-2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span>Change your project’s direction as you go</span><i class="pc-more" aria-hidden="true"></i></button><div class="pc-detail" id="pc-plus-2"><p>If your goals shift, we re-aim the rest of your project to match, without losing the work you’ve done.</p></div></li>
-            <li><button type="button" class="pc-feat" aria-expanded="false" aria-controls="pc-plus-3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span>Priority email support</span><i class="pc-more" aria-hidden="true"></i></button><div class="pc-detail" id="pc-plus-3"><p>Your questions go to the front of the line.</p></div></li>
-          </ul>
-        </article>
-
-        <article class="price-card" data-reveal>
-          <p class="pc-name">Mentor</p>
-          <p class="pc-for">For students who want a guide in their field</p>
-          <div class="pc-level" aria-label="Support: Self-guided, Team feedback, Live mentor">
-            <p class="pl-head">Support level</p>
-            <ol class="pl-bar"><li class="is-on" style="--s: 0"><i></i><span>Self-guided</span></li><li class="is-on" style="--s: 1"><i></i><span>Team feedback</span></li><li class="is-on" style="--s: 2"><i></i><span>Live mentor</span></li></ol>
-          </div>
-          <p class="pc-term"><b data-count="7">7</b><span>live 1-on-1 sessions, one every other week</span></p>
-          <a class="pc-cta" href="https://app.scalestem.com/register" target="_blank" rel="noopener noreferrer">Register <span aria-hidden="true">↗</span></a>
-          <p class="pc-label">Everything in Plus, plus</p>
-          <ul class="pc-list">
-            <li><button type="button" class="pc-feat" aria-expanded="false" aria-controls="pc-mentor-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span>A live 1-on-1 session every other week</span><i class="pc-more" aria-hidden="true"></i></button><div class="pc-detail" id="pc-mentor-1"><p>7 sessions across your 14-week project with a vetted graduate-level mentor.</p></div></li>
-            <li><button type="button" class="pc-feat" aria-expanded="false" aria-controls="pc-mentor-2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span>Personal guidance from a mentor in your field</span><i class="pc-more" aria-hidden="true"></i></button><div class="pc-detail" id="pc-mentor-2"><p>Help with your methods, your results and reaching out to labs and professors.</p></div></li>
-            <li><button type="button" class="pc-feat" aria-expanded="false" aria-controls="pc-mentor-3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span>Documented progress reports</span><i class="pc-more" aria-hidden="true"></i></button><div class="pc-detail" id="pc-mentor-3"><p>A written record of where your project stands and what comes next, so you always know the next step.</p></div></li>
-          </ul>
-        </article>
+      <div class="tiers" data-tiers data-tier="0">
+        <fieldset class="tier-names">
+          <legend class="sr-only">Plan</legend>
+          <label><input type="radio" name="tier" value="0" checked><span>Core</span></label>
+          <label><input type="radio" name="tier" value="1"><span>Plus</span></label>
+          <label><input type="radio" name="tier" value="2"><span>Mentor</span></label>
+        </fieldset>
+        <div class="tier-sheet">
+          <div class="tier-paper" aria-hidden="true"></div>
+          <section class="tier-group is-in" data-group="0" aria-label="In every plan">
+            <p class="tier-tag" aria-hidden="true">Every plan</p>
+            <ul>
+              <li style="--i: 0"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.5 13.2c1.9 1.5 3.4 3.1 4.7 5.1C11.6 12.7 15 8.3 20 5"/></svg><span>A personally tailored research project, designed around the fellowships, internships and jobs you want, in as little as 3.5 months</span></li>
+              <li style="--i: 1"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.5 13.2c1.9 1.5 3.4 3.1 4.7 5.1C11.6 12.7 15 8.3 20 5"/></svg><span>A public GitHub repository, properly documented and not vibe-coded</span></li>
+              <li style="--i: 2"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.5 13.2c1.9 1.5 3.4 3.1 4.7 5.1C11.6 12.7 15 8.3 20 5"/></svg><span>A technical write-up you can show hiring managers, graduate admissions committees and your professors</span></li>
+              <li style="--i: 3"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.5 13.2c1.9 1.5 3.4 3.1 4.7 5.1C11.6 12.7 15 8.3 20 5"/></svg><span>A résumé line written for the exact job, fellowship or internship you want</span></li>
+            </ul>
+          </section>
+          <section class="tier-group" data-group="1" aria-label="Added with Plus">
+            <p class="tier-tag" aria-hidden="true">Plus adds</p>
+            <ul>
+              <li style="--i: 0"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.5 13.2c1.9 1.5 3.4 3.1 4.7 5.1C11.6 12.7 15 8.3 20 5"/></svg><span>Calls and feedback throughout your project</span></li>
+              <li style="--i: 1"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.5 13.2c1.9 1.5 3.4 3.1 4.7 5.1C11.6 12.7 15 8.3 20 5"/></svg><span>Change your research project’s direction as you go, so it keeps fitting what you want</span></li>
+              <li style="--i: 2"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.5 13.2c1.9 1.5 3.4 3.1 4.7 5.1C11.6 12.7 15 8.3 20 5"/></svg><span>Priority email support</span></li>
+            </ul>
+          </section>
+          <section class="tier-group" data-group="2" aria-label="Added with Mentor">
+            <p class="tier-tag" aria-hidden="true">Mentor adds</p>
+            <ul>
+              <li style="--i: 0"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.5 13.2c1.9 1.5 3.4 3.1 4.7 5.1C11.6 12.7 15 8.3 20 5"/></svg><span>A live 1-on-1 session every other week</span></li>
+              <li style="--i: 1"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.5 13.2c1.9 1.5 3.4 3.1 4.7 5.1C11.6 12.7 15 8.3 20 5"/></svg><span>Personal guidance</span></li>
+              <li style="--i: 2"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.5 13.2c1.9 1.5 3.4 3.1 4.7 5.1C11.6 12.7 15 8.3 20 5"/></svg><span>Documented progress reports</span></li>
+            </ul>
+          </section>
+          <div class="tier-line" aria-hidden="true"><b data-tier-handle><svg viewBox="0 0 12 18"><path d="M2 6l4-4 4 4M2 12l4 4 4-4"/></svg><span data-tier-label>Core</span></b></div>
+        </div>
+        <div class="tier-foot">
+          <p aria-live="polite">Everything above the line is in <b data-tier-name>Core</b>.</p>
+          <a class="tier-cta" href="https://app.scalestem.com/register" target="_blank" rel="noopener noreferrer">Register <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
 
       <div class="pricing-foot" data-reveal>
         <p class="pricing-price"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg><span><b>Pricing is discussed on your onboarding call.</b> Registering is free.</span></p>
-      </div>
-
-      <div class="compare" data-compare>
-        <button type="button" class="compare-toggle" aria-expanded="false" aria-controls="compare-table">Compare every feature <i aria-hidden="true"></i></button>
-        <div class="compare-body" id="compare-table" hidden>
-          <div class="compare-scroll">
-            <table>
-              <caption class="sr-only">What each plan includes</caption>
-              <thead><tr><td></td><th scope="col">Core</th><th scope="col" class="is-featured">Plus</th><th scope="col">Mentor</th></tr></thead>
-              <tbody>
-                  <tr style="--r: 0"><th scope="row">A research project tailored to the roles you want</th><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span class="sr-only">Included in Core</span></td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span class="sr-only">Included in Plus</span></td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span class="sr-only">Included in Mentor</span></td></tr>
-                  <tr style="--r: 1"><th scope="row">A public, properly documented GitHub repository</th><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span class="sr-only">Included in Core</span></td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span class="sr-only">Included in Plus</span></td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span class="sr-only">Included in Mentor</span></td></tr>
-                  <tr style="--r: 2"><th scope="row">A technical write-up for hiring managers, admissions committees and professors</th><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span class="sr-only">Included in Core</span></td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span class="sr-only">Included in Plus</span></td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span class="sr-only">Included in Mentor</span></td></tr>
-                  <tr style="--r: 3"><th scope="row">A résumé line written for your exact target role</th><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span class="sr-only">Included in Core</span></td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span class="sr-only">Included in Plus</span></td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span class="sr-only">Included in Mentor</span></td></tr>
-                  <tr style="--r: 4"><th scope="row">The full platform: learning plan, AI Advisor, code runner and the Commons</th><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span class="sr-only">Included in Core</span></td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span class="sr-only">Included in Plus</span></td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span class="sr-only">Included in Mentor</span></td></tr>
-                  <tr style="--r: 5"><th scope="row">3 feedback calls at key points</th><td><i class="cmp-no" aria-hidden="true"></i><span class="sr-only">Not in Core</span></td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span class="sr-only">Included in Plus</span></td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span class="sr-only">Included in Mentor</span></td></tr>
-                  <tr style="--r: 6"><th scope="row">Change your project’s direction as you go</th><td><i class="cmp-no" aria-hidden="true"></i><span class="sr-only">Not in Core</span></td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span class="sr-only">Included in Plus</span></td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span class="sr-only">Included in Mentor</span></td></tr>
-                  <tr style="--r: 7"><th scope="row">Priority email support</th><td><i class="cmp-no" aria-hidden="true"></i><span class="sr-only">Not in Core</span></td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span class="sr-only">Included in Plus</span></td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span class="sr-only">Included in Mentor</span></td></tr>
-                  <tr style="--r: 8"><th scope="row">A live 1-on-1 mentor session every other week (7 in all)</th><td><i class="cmp-no" aria-hidden="true"></i><span class="sr-only">Not in Core</span></td><td><i class="cmp-no" aria-hidden="true"></i><span class="sr-only">Not in Plus</span></td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span class="sr-only">Included in Mentor</span></td></tr>
-                  <tr style="--r: 9"><th scope="row">Personal guidance from a mentor in your field</th><td><i class="cmp-no" aria-hidden="true"></i><span class="sr-only">Not in Core</span></td><td><i class="cmp-no" aria-hidden="true"></i><span class="sr-only">Not in Plus</span></td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span class="sr-only">Included in Mentor</span></td></tr>
-                  <tr style="--r: 10"><th scope="row">Documented progress reports</th><td><i class="cmp-no" aria-hidden="true"></i><span class="sr-only">Not in Core</span></td><td><i class="cmp-no" aria-hidden="true"></i><span class="sr-only">Not in Plus</span></td><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg><span class="sr-only">Included in Mentor</span></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
       </div>
 
       <p class="pricing-note">ScaleSTEM helps you build real research experience. Admissions, hiring and publication decisions are made by others, so outcomes aren’t guaranteed.</p>
